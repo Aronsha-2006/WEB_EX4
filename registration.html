@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart Supermarket - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2f3f, #2d5a5f);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(46, 204, 113, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.9), rgba(39, 174, 96, 0.9));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+        }
+        
+        .logo {
+            font-size: 2.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo i {
+            margin-right: 15px;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .benefits {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .benefits h2 {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .benefit-item:hover {
+            background: rgba(46, 204, 113, 0.1);
+            transform: translateX(5px);
+        }
+        
+        .benefit-item i {
+            color: #2ecc71;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            background: rgba(46, 204, 113, 0.1);
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .registration-form {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-title {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        input:focus, select:focus {
+            border-color: #2ecc71;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+            background: white;
+        }
+        
+        .error {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success {
+            color: #2ecc71;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-group label {
+            font-weight: normal;
+            margin-bottom: 0;
+        }
+        
+        .terms-link {
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .terms-link:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .validation-summary {
+            background-color: rgba(248, 249, 250, 0.8);
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Table Styles */
+        .results-section {
+            display: none;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .results-title {
+            color: #2ecc71;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(46, 204, 113, 0.3);
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .data-table th {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            text-align: left;
+            padding: 15px;
+            font-weight: 600;
+            text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e9ecef;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-table tr:hover td {
+            background: rgba(46, 204, 113, 0.1);
+        }
+        
+        .back-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .back-btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .benefits, .registration-form {
+                width: 100%;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .logo {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="width: 80px; height: 80px; top: 10%; left: 5%; animation-duration: 20s;"></div>
+        <div class="floating-element" style="width: 60px; height: 60px; top: 70%; left: 80%; animation-duration: 25s;"></div>
+        <div class="floating-element" style="width: 100px; height: 100px; top: 40%; left: 90%; animation-duration: 30s;"></div>
+        <div class="floating-element" style="width: 50px; height: 50px; top: 20%; left: 70%; animation-duration: 18s;"></div>
+        <div class="floating-element" style="width: 70px; height: 70px; top: 80%; left: 10%; animation-duration: 22s;"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shopping-basket"></i>
+                FreshMart Supermarket
+            </div>
+            <p>Join our loyalty program and enjoy exclusive benefits, discounts, and rewards!</p>
+        </header>
+        
+        <div class="content">
+            <div class="benefits">
+                <h2>Membership Benefits</h2>
+                <div class="benefit-item">
+                    <i class="fas fa-percentage"></i>
+                    <div>
+                        <h3>Exclusive Discounts</h3>
+                        <p>Get special member-only discounts on hundreds of products.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-gift"></i>
+                    <div>
+                        <h3>Reward Points</h3>
+                        <p>Earn points on every purchase that you can redeem for free products.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-birthday-cake"></i>
+                    <div>
+                        <h3>Birthday Surprises</h3>
+                        <p>Receive special birthday offers and a free gift on your birthday.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <h3>Early Access</h3>
+                        <p>Be the first to know about new products and special promotions.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <i class="fas fa-receipt"></i>
+                    <div>
+                        <h3>Digital Receipts</h3>
+                        <p>Access your purchase history and receipts anytime online.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="registration-form">
+                <h2 class="form-title">Create Your Account</h2>
+                
+                <div class="validation-summary" id="validationSummary">
+                    Please correct the errors below before submitting the form.
+                </div>
+                
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+                        <div class="error" id="fullNameError">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address">
+                        <div class="error" id="emailError">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                        <div class="error" id="phoneError">Please enter a valid phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Home Address *</label>
+                        <input type="text" id="address" name="address" placeholder="Enter your home address">
+                        <div class="error" id="addressError">Please enter your home address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob">
+                        <div class="success" id="dobSuccess">Birthday rewards will be sent to this date</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="preferredStore">Preferred Store *</label>
+                        <select id="preferredStore" name="preferredStore">
+                            <option value="">Select your preferred store</option>
+                            <option value="downtown">Downtown Location</option>
+                            <option value="westside">Westside Mall</option>
+                            <option value="eastgate">Eastgate Shopping Center</option>
+                            <option value="northpark">Northpark Plaza</option>
+                        </select>
+                        <div class="error" id="storeError">Please select your preferred store</div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="terms" name="terms">
+                        <label for="terms">I agree to the <a href="#" class="terms-link">Terms and Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a> *</label>
+                    </div>
+                    <div class="error" id="termsError">You must agree to the terms and conditions</div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="marketing" name="marketing">
+                        <label for="marketing">I would like to receive marketing communications and special offers via email</label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Join Now & Start Saving</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="results-section" id="resultsSection">
+            <h2 class="results-title">Registration Successful!</h2>
+            <p>Thank you for registering with FreshMart Supermarket. Here is your registration information:</p>
+            
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsTableBody">
+                    <!-- Table content will be populated by JavaScript -->
+                </tbody>
+            </table>
+            
+            <button class="back-btn" id="backBtn">Back to Registration</button>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 FreshMart Supermarket. All rights reserved.</p>
+            <p>Contact us: info@freshmart.com | 1-800-FRESHMART</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+            
+            // Reset error messages
+            document.querySelectorAll('.error').forEach(error => {
+                error.style.display = 'none';
+            });
+            document.getElementById('validationSummary').style.display = 'none';
+            
+            // Validate Full Name
+            const fullName = document.getElementById('fullName').value.trim();
+            if (fullName === '') {
+                document.getElementById('fullNameError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Phone
+            const phone = document.getElementById('phone').value.trim();
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            if (!phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''))) {
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Address
+            const address = document.getElementById('address').value.trim();
+            if (address === '') {
+                document.getElementById('addressError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Preferred Store
+            const store = document.getElementById('preferredStore').value;
+            if (store === '') {
+                document.getElementById('storeError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate Terms
+            if (!document.getElementById('terms').checked) {
+                document.getElementById('termsError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Show birthday message if date is entered
+            const dob = document.getElementById('dob').value;
+            if (dob) {
+                document.getElementById('dobSuccess').style.display = 'block';
+            }
+            
+            if (!isValid) {
+                document.getElementById('validationSummary').style.display = 'block';
+            } else {
+                // Form is valid - display results in table
+                displayResults();
+            }
+        });
+        
+        // Real-time validation for better UX
+        document.getElementById('fullName').addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                document.getElementById('fullNameError').style.display = 'block';
+            } else {
+                document.getElementById('fullNameError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('blur', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(this.value.trim())) {
+                document.getElementById('emailError').style.display = 'block';
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('phone').addEventListener('blur', function() {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            if (!phoneRegex.test(this.value.trim().replace(/[\s\-\(\)]/g, ''))) {
+                document.getElementById('phoneError').style.display = 'block';
+            } else {
+                document.getElementById('phoneError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('address').addEventListener('blur', function() {
+            if (this.value.trim() === '') {
+                document.getElementById('addressError').style.display = 'block';
+            } else {
+                document.getElementById('addressError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('preferredStore').addEventListener('change', function() {
+            if (this.value === '') {
+                document.getElementById('storeError').style.display = 'block';
+            } else {
+                document.getElementById('storeError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('terms').addEventListener('change', function() {
+            if (!this.checked) {
+                document.getElementById('termsError').style.display = 'block';
+            } else {
+                document.getElementById('termsError').style.display = 'none';
+            }
+        });
+        
+        // Display results in table
+        function displayResults() {
+            const formData = {
+                'Full Name': document.getElementById('fullName').value,
+                'Email Address': document.getElementById('email').value,
+                'Phone Number': document.getElementById('phone').value,
+                'Home Address': document.getElementById('address').value,
+                'Date of Birth': document.getElementById('dob').value || 'Not provided',
+                'Preferred Store': document.getElementById('preferredStore').options[document.getElementById('preferredStore').selectedIndex].text,
+                'Marketing Communications': document.getElementById('marketing').checked ? 'Yes' : 'No'
+            };
+            
+            const tableBody = document.getElementById('resultsTableBody');
+            tableBody.innerHTML = '';
+            
+            for (const [key, value] of Object.entries(formData)) {
+                const row = document.createElement('tr');
+                
+                const fieldCell = document.createElement('td');
+                fieldCell.textContent = key;
+                fieldCell.style.fontWeight = '600';
+                
+                const valueCell = document.createElement('td');
+                valueCell.textContent = value;
+                
+                row.appendChild(fieldCell);
+                row.appendChild(valueCell);
+                tableBody.appendChild(row);
+            }
+            
+            // Show results section and hide form
+            document.getElementById('resultsSection').style.display = 'block';
+            document.querySelector('.content').style.display = 'none';
+        }
+        
+        // Back button functionality
+        document.getElementById('backBtn').addEventListener('click', function() {
+            document.getElementById('resultsSection').style.display = 'none';
+            document.querySelector('.content').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
